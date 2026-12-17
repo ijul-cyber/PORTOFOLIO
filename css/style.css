@@ -1,0 +1,383 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background-color: #101012;
+    color: #f2f2f4;
+    line-height: 1.7;
+}
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 6%;
+    background-color: rgba(16, 16, 18, 0.92);
+    border-bottom: 1px solid #2f2f36;
+}
+
+.logo {
+    font-weight: bold;
+    font-size: 18px;
+    color: #f2f2f4;
+    text-decoration: none;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+nav a {
+    font-size: 14px;
+    color: #a3a3ad;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+nav a:hover {
+    color: #f2f2f4;
+}
+
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 45px;
+    padding: 90px 6%;
+    background-color: #17171a;
+    background-image: radial-gradient(
+        circle at 75% 25%,
+        rgba(255, 255, 255, 0.05),
+        transparent 45%
+    );
+}
+
+.hero > div {
+    max-width: 520px;
+}
+
+.sapaan {
+    display: inline-block;
+    padding: 3px 12px;
+    border: 1px solid #2f2f36;
+    border-radius: 20px;
+    color: #a3a3ad;
+    font-size: 13px;
+}
+
+.hero h1 {
+    font-size: 44px;
+    line-height: 1.15;
+    margin: 14px 0 6px;
+}
+
+.peran {
+    color: #a3a3ad;
+    margin-bottom: 18px;
+}
+
+.info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+    margin-bottom: 22px;
+}
+
+.info li {
+    padding: 3px 12px;
+    background-color: #1f1f24;
+    border-radius: 20px;
+    color: #a3a3ad;
+    font-size: 12px;
+}
+
+.hero > div > p:not(.sapaan):not(.peran) {
+    color: #a3a3ad;
+}
+
+.foto {
+    width: 260px;
+    height: 310px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 1px solid #2f2f36;
+    flex-shrink: 0;
+    filter: grayscale(30%);
+    transition: filter 0.3s, transform 0.3s;
+}
+
+.foto:hover {
+    filter: none;
+    transform: translateY(-5px);
+}
+
+.tombol {
+    display: inline-block;
+    margin-top: 26px;
+    padding: 10px 24px;
+    background-color: #f2f2f4;
+    color: #101012;
+    border: 1px solid #f2f2f4;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: background-color 0.2s;
+}
+
+.tombol:hover {
+    background-color: transparent;
+    color: #f2f2f4;
+}
+
+.tombol.garis {
+    margin-left: 10px;
+    background-color: transparent;
+    color: #f2f2f4;
+}
+
+.tombol.garis:hover {
+    background-color: #f2f2f4;
+    color: #101012;
+}
+
+.bagian {
+    padding: 80px 6%;
+}
+
+.bagian h2 {
+    font-size: 28px;
+    margin-bottom: 30px;
+}
+
+.bagian h2::after {
+    content: "";
+    display: block;
+    width: 44px;
+    height: 3px;
+    margin-top: 8px;
+    background-color: #f2f2f4;
+}
+
+.abu {
+    background-color: #17171a;
+}
+
+.dua-kolom {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 45px;
+}
+
+.dua-kolom p {
+    color: #a3a3ad;
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.data {
+    list-style: none;
+}
+
+.data li {
+    padding: 11px 0;
+    border-bottom: 1px solid #2f2f36;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.data span {
+    display: block;
+    color: #a3a3ad;
+    font-weight: normal;
+    font-size: 12px;
+}
+
+.skill {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.skill > div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 36px 24px;
+    background-color: #1f1f24;
+    border: 1px solid #2f2f36;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    text-align: center;
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.skill > div:hover {
+    border-color: #f2f2f4;
+    transform: translateY(-4px);
+}
+
+.skill i {
+    color: #f2f2f4;
+    font-size: 56px;
+    line-height: 1;
+    text-align: center;
+}
+
+.kartu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.kartu {
+    background-color: #1f1f24;
+    border: 1px solid #2f2f36;
+    border-radius: 10px;
+    padding: 10px;
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.kartu-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+.kartu-link .kartu {
+    height: 100%;
+}
+
+.kartu:hover {
+    border-color: #f2f2f4;
+    transform: translateY(-5px);
+}
+
+.kartu img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 6px;
+    display: block;
+}
+
+#sertifikat .kartu img {
+    height: auto;
+    object-fit: contain;
+}
+
+.kartu figcaption {
+    padding: 10px 6px 6px;
+    font-size: 13px;
+    color: #a3a3ad;
+}
+
+.kartu figcaption b {
+    display: block;
+    color: #f2f2f4;
+    font-size: 15px;
+    margin-bottom: 4px;
+}
+
+.tengah {
+    text-align: center;
+}
+
+.tengah h2::after {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.tengah .teks {
+    color: #a3a3ad;
+    margin-bottom: 22px;
+}
+
+.kontak {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.kontak a {
+    padding: 10px 24px;
+    border: 1px solid #2f2f36;
+    border-radius: 6px;
+    color: #f2f2f4;
+    font-size: 14px;
+    text-decoration: none;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.kontak a:hover {
+    background-color: #f2f2f4;
+    border-color: #f2f2f4;
+    color: #101012;
+}
+
+footer {
+    padding: 22px;
+    background-color: #17171a;
+    border-top: 1px solid #2f2f36;
+    color: #a3a3ad;
+    text-align: center;
+    font-size: 13px;
+}
+
+@media (max-width: 750px) {
+    .navbar {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding: 55px 6%;
+    }
+
+    .hero h1 {
+        font-size: 31px;
+    }
+
+    .info {
+        justify-content: center;
+    }
+
+    .tombol.garis {
+        margin-left: 0;
+    }
+
+    .bagian {
+        padding: 55px 6%;
+    }
+
+    .dua-kolom {
+        grid-template-columns: 1fr;
+    }
+
+    .skill {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .kartu-grid {
+        grid-template-columns: 1fr;
+    }
+}

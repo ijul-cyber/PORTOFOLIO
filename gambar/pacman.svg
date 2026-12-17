@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <rect width="640" height="360" fill="#000"/>
+
+  <text x="150" y="34" fill="#ffcc00" font-family="Courier New, monospace" font-size="16" font-weight="bold" letter-spacing="2">SCORE <tspan fill="#fff">1240</tspan></text>
+  <text x="320" y="34" fill="#ffcc00" font-family="Courier New, monospace" font-size="16" font-weight="bold" letter-spacing="2">LIVES <tspan fill="#fff">3</tspan></text>
+  <text x="465" y="34" fill="#ffcc00" font-family="Courier New, monospace" font-size="16" font-weight="bold" letter-spacing="2">LEVEL <tspan fill="#fff">1</tspan></text>
+
+  <g fill="none" stroke="#2121DE" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="44" y="54" width="552" height="276" rx="10"/>
+    <rect x="86" y="88" width="96" height="34" rx="6"/>
+    <rect x="220" y="88" width="76" height="34" rx="6"/>
+    <rect x="344" y="88" width="76" height="34" rx="6"/>
+    <rect x="458" y="88" width="96" height="34" rx="6"/>
+    <rect x="242" y="156" width="156" height="70" rx="6"/>
+    <rect x="86" y="156" width="112" height="26" rx="6"/>
+    <rect x="442" y="156" width="112" height="26" rx="6"/>
+    <rect x="86" y="258" width="136" height="36" rx="6"/>
+    <rect x="418" y="258" width="136" height="36" rx="6"/>
+    <rect x="266" y="258" width="108" height="36" rx="6"/>
+  </g>
+  <line x1="296" y1="156" x2="344" y2="156" stroke="#ffb8ff" stroke-width="5" stroke-linecap="round"/>
+
+  <g fill="#ffb897">
+    <circle cx="65" cy="71" r="4"/>
+    <circle cx="105" cy="71" r="4"/>
+    <circle cx="145" cy="71" r="4"/>
+    <circle cx="185" cy="71" r="4"/>
+    <circle cx="225" cy="71" r="4"/>
+    <circle cx="265" cy="71" r="4"/>
+    <circle cx="375" cy="71" r="4"/>
+    <circle cx="415" cy="71" r="4"/>
+    <circle cx="455" cy="71" r="4"/>
+    <circle cx="495" cy="71" r="4"/>
+    <circle cx="535" cy="71" r="4"/>
+    <circle cx="575" cy="71" r="4"/>
+    <circle cx="225" cy="242" r="4"/>
+    <circle cx="265" cy="242" r="4"/>
+    <circle cx="305" cy="242" r="4"/>
+    <circle cx="345" cy="242" r="4"/>
+    <circle cx="385" cy="242" r="4"/>
+    <circle cx="425" cy="242" r="4"/>
+    <circle cx="465" cy="242" r="4"/>
+  </g>
+
+  <circle cx="65" cy="140" r="8" fill="#ffddaa"/>
+  <circle cx="575" cy="140" r="8" fill="#ffddaa"/>
+
+  <path d="M 162 242 L 182 230 A 23 23 0 1 0 182 254 Z" fill="#ffff00"/>
+
+  <g transform="translate(278, 192)">
+    <path d="M -14 14 L -14 -2 A 14 14 0 0 1 14 -2 L 14 14 L 8 9 L 0 14 L -8 9 Z" fill="#ffb8ff"/>
+    <circle cx="-5" cy="-3" r="4" fill="#fff"/>
+    <circle cx="5" cy="-3" r="4" fill="#fff"/>
+    <circle cx="-4" cy="-3" r="2" fill="#1a1aff"/>
+    <circle cx="6" cy="-3" r="2" fill="#1a1aff"/>
+  </g>
+
+  <g transform="translate(320, 192)">
+    <path d="M -14 14 L -14 -2 A 14 14 0 0 1 14 -2 L 14 14 L 8 9 L 0 14 L -8 9 Z" fill="#00ffff"/>
+    <circle cx="-5" cy="-3" r="4" fill="#fff"/>
+    <circle cx="5" cy="-3" r="4" fill="#fff"/>
+    <circle cx="-4" cy="-3" r="2" fill="#1a1aff"/>
+    <circle cx="6" cy="-3" r="2" fill="#1a1aff"/>
+  </g>
+
+  <g transform="translate(362, 192)">
+    <path d="M -14 14 L -14 -2 A 14 14 0 0 1 14 -2 L 14 14 L 8 9 L 0 14 L -8 9 Z" fill="#ffb851"/>
+    <circle cx="-5" cy="-3" r="4" fill="#fff"/>
+    <circle cx="5" cy="-3" r="4" fill="#fff"/>
+    <circle cx="-4" cy="-3" r="2" fill="#1a1aff"/>
+    <circle cx="6" cy="-3" r="2" fill="#1a1aff"/>
+  </g>
+
+  <g transform="translate(495, 206)">
+    <path d="M -16 16 L -16 -2 A 16 16 0 0 1 16 -2 L 16 16 L 9 10 L 0 16 L -9 10 Z" fill="#ff0000"/>
+    <circle cx="-6" cy="-3" r="4.5" fill="#fff"/>
+    <circle cx="6" cy="-3" r="4.5" fill="#fff"/>
+    <circle cx="-8" cy="-3" r="2.2" fill="#1a1aff"/>
+    <circle cx="4" cy="-3" r="2.2" fill="#1a1aff"/>
+  </g>
+</svg>

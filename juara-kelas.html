@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistem Penentuan Juara Kelas — LKPD 6 PPLG</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #3b82f6;
+      --gold: #d97706;
+      --gold-light: #fef3c7;
+      --success: #059669;
+      --success-light: #ecfdf5;
+      --danger: #dc2626;
+      --danger-light: #fef2f2;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 16px;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+      --shadow-md: 0 4px 20px -2px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 10px 30px -4px rgba(15, 23, 42, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding-bottom: 60px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: white;
+      padding: 40px 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 4px solid var(--gold);
+    }
+
+    header::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.06) 10%, transparent 20%);
+      background-size: 30px 30px;
+      pointer-events: none;
+    }
+
+    .badge-sub {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(8px);
+      padding: 6px 14px;
+      border-radius: 9999px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: #93c5fd;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      margin-bottom: 12px;
+    }
+
+    header h1 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      color: #cbd5e1;
+      max-width: 650px;
+      margin: 0 auto;
+      font-size: 0.95rem;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: -25px auto 0;
+      padding: 0 20px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .rules-card {
+      background: white;
+      border-radius: var(--radius);
+      padding: 20px 25px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+
+    .rule-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .rule-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: #eff6ff;
+      color: var(--primary-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .rule-item:nth-child(2) .rule-icon {
+      background: #fef3c7;
+      color: var(--gold);
+    }
+    .rule-item:nth-child(3) .rule-icon {
+      background: #ecfdf5;
+      color: var(--success);
+    }
+    .rule-item:nth-child(4) .rule-icon {
+      background: #f5f3ff;
+      color: #7c3aed;
+    }
+
+    .rule-info h4 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .rule-info p {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 25px;
+    }
+
+    @media (min-width: 992px) {
+      .main-grid {
+        grid-template-columns: 380px 1fr;
+      }
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border);
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 14px;
+      font-size: 0.95rem;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #f8fafc;
+      color: var(--text-main);
+      outline: none;
+      transition: all 0.2s;
+    }
+
+    .form-control:focus {
+      border-color: var(--primary-light);
+      background: white;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 12px 18px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      box-shadow: 0 4px 12px rgba(30, 58, 138, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: #172554;
+      transform: translateY(-1px);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #d97706, #b45309);
+      color: white;
+      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.25);
+    }
+
+    .btn-gold:hover {
+      filter: brightness(1.1);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: white;
+      border: 1.5px solid var(--border);
+      color: var(--text-main);
+    }
+
+    .btn-outline:hover {
+      background: #f1f5f9;
+      border-color: #cbd5e1;
+    }
+
+    .btn-danger {
+      background: #fee2e2;
+      color: var(--danger);
+      border: 1px solid #fecaca;
+    }
+
+    .btn-danger:hover {
+      background: #fecaca;
+    }
+
+    .progress-bar-container {
+      background: #e2e8f0;
+      height: 8px;
+      border-radius: 99px;
+      overflow: hidden;
+      margin: 14px 0 18px;
+    }
+
+    .progress-bar {
+      background: linear-gradient(90deg, var(--primary-light), #10b981);
+      height: 100%;
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .juara-card {
+      background: linear-gradient(135deg, #fffbeb 0%, #ffffff 100%);
+      border: 2px solid #fde68a;
+      border-radius: var(--radius);
+      padding: 24px;
+      position: relative;
+      margin-bottom: 25px;
+      box-shadow: 0 10px 25px -5px rgba(217, 119, 6, 0.12);
+      overflow: hidden;
+    }
+
+    .juara-card::after {
+      content: "🏆";
+      font-size: 130px;
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      opacity: 0.13;
+      pointer-events: none;
+    }
+
+    .juara-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .juara-trophy {
+      width: 52px;
+      height: 52px;
+      background: linear-gradient(135deg, #fbbf24, #d97706);
+      color: white;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.3);
+    }
+
+    .juara-title {
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #b45309;
+    }
+
+    .juara-name {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #78350f;
+      line-height: 1.2;
+    }
+
+    .juara-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .stat-pill {
+      background: white;
+      border: 1px solid #fde68a;
+      padding: 8px 16px;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stat-pill .stat-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .stat-pill .stat-val {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .no-juara-card {
+      background: #f8fafc;
+      border: 2px dashed #cbd5e1;
+      border-radius: var(--radius);
+      padding: 30px 20px;
+      text-align: center;
+      margin-bottom: 25px;
+      color: var(--text-muted);
+    }
+
+    .no-juara-card i {
+      margin-bottom: 10px;
+      color: #94a3b8;
+    }
+
+    .table-responsive {
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+
+    thead {
+      background: #f1f5f9;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    tbody tr:hover {
+      background: #f8fafc;
+    }
+
+    tbody tr.is-winner {
+      background: #fefce8 !important;
+      font-weight: 600;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .badge-champion {
+      background: #fef3c7;
+      color: #b45309;
+      border: 1px solid #fde68a;
+    }
+
+    .badge-pass {
+      background: var(--success-light);
+      color: var(--success);
+      border: 1px solid #a7f3d0;
+    }
+
+    .badge-fail {
+      background: #f1f5f9;
+      color: #64748b;
+      border: 1px solid #e2e8f0;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .action-row .btn {
+      flex: 1;
+      min-width: 140px;
+      font-size: 0.85rem;
+      padding: 10px 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="badge-sub">
+      <i data-lucide="graduation-cap" style="width: 16px; height: 16px;"></i>
+      SMK WIKRAMA BOGOR — PPLG X-3
+    </div>
+    <h1>Sistem Penentuan Juara Kelas</h1>
+    <p>Program seleksi calon juara kelas berdasarkan akumulasi 5 mata pelajaran produktif & normatif serta persentase kehadiran 100%.</p>
+  </header>
+
+  <div class="container">
+
+    <div class="rules-card">
+      <div class="rule-item">
+        <div class="rule-icon"><i data-lucide="users"></i></div>
+        <div class="rule-info">
+          <h4>Kapasitas Siswa</h4>
+          <p>15 Orang Siswa</p>
+        </div>
+      </div>
+      <div class="rule-item">
+        <div class="rule-icon"><i data-lucide="award"></i></div>
+        <div class="rule-info">
+          <h4>Syarat Nilai</h4>
+          <p>Total Minimal 475 (Avg 95)</p>
+        </div>
+      </div>
+      <div class="rule-item">
+        <div class="rule-icon"><i data-lucide="check-circle-2"></i></div>
+        <div class="rule-info">
+          <h4>Syarat Kehadiran</h4>
+          <p>100% Hadir Penuh</p>
+        </div>
+      </div>
+      <div class="rule-item">
+        <div class="rule-icon"><i data-lucide="book-open"></i></div>
+        <div class="rule-info">
+          <h4>5 Mata Pelajaran</h4>
+          <p>MTK, INDO, INGG, DPK, Agama</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="juaraSection">
+    </div>
+
+    <div class="main-grid">
+
+      <div class="card">
+        <h3 class="card-title">
+          <i data-lucide="user-plus" style="color: var(--primary-light);"></i>
+          Input Data Siswa (<span id="currentStudentIndex">1</span>/15)
+        </h3>
+
+        <div class="progress-bar-container">
+          <div id="studentProgressBar" class="progress-bar"></div>
+        </div>
+
+        <form id="studentForm" onsubmit="handleFormSubmit(event)">
+          <div class="form-group">
+            <label>Nama Lengkap Siswa</label>
+            <input type="text" id="inputNama" class="form-control" placeholder="Contoh: Muhammad Azzam" required>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label>Nilai MTK</label>
+              <input type="number" id="inputMTK" min="0" max="100" class="form-control" placeholder="0 - 100" required>
+            </div>
+            <div class="form-group">
+              <label>Nilai INDO</label>
+              <input type="number" id="inputINDO" min="0" max="100" class="form-control" placeholder="0 - 100" required>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label>Nilai INGG</label>
+              <input type="number" id="inputINGG" min="0" max="100" class="form-control" placeholder="0 - 100" required>
+            </div>
+            <div class="form-group">
+              <label>Nilai DPK</label>
+              <input type="number" id="inputDPK" min="0" max="100" class="form-control" placeholder="0 - 100" required>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label>Nilai Agama</label>
+              <input type="number" id="inputAgama" min="0" max="100" class="form-control" placeholder="0 - 100" required>
+            </div>
+            <div class="form-group">
+              <label>Kehadiran (%)</label>
+              <input type="number" id="inputKehadiran" min="0" max="100" class="form-control" placeholder="0 - 100%" required>
+            </div>
+          </div>
+
+          <button type="submit" id="btnSimpan" class="btn btn-primary" style="margin-top: 10px;">
+            <i data-lucide="save"></i>
+            <span id="btnSimpanText">Simpan Siswa ke-1</span>
+          </button>
+        </form>
+
+        <div style="margin-top: 20px; padding-top: 16px; border-top: 1px dashed var(--border);">
+          <div style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-bottom: 8px;">Aksi Cepat Pengujian:</div>
+          
+          <button type="button" onclick="muatDataContoh()" class="btn btn-gold" style="margin-bottom: 8px;">
+            <i data-lucide="sparkles"></i>
+            Isi Otomatis 15 Data Siswa
+          </button>
+
+          <div class="action-row">
+            <button type="button" onclick="jalankanInputPrompt()" class="btn btn-outline" title="Input via Dialog Pop-up Prompt">
+              <i data-lucide="terminal"></i>
+              Input via Prompt
+            </button>
+            <button type="button" onclick="resetSemuaData()" class="btn btn-danger" title="Kosongkan Tabel">
+              <i data-lucide="rotate-ccw"></i>
+              Reset Data
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+          <h3 class="card-title" style="margin-bottom: 0; padding-bottom: 0; border-bottom: none;">
+            <i data-lucide="table" style="color: var(--primary-light);"></i>
+            Tabel Rekapitulasi Nilai Siswa (<span id="totalStudentsCount">0</span>/15)
+          </h3>
+          <span id="qualifyBadge" class="badge badge-pass" style="display: none;">
+            0 Siswa Memenuhi Syarat
+          </span>
+        </div>
+
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 40px; text-align: center;">No</th>
+                <th>Nama Siswa</th>
+                <th>MTK</th>
+                <th>INDO</th>
+                <th>INGG</th>
+                <th>DPK</th>
+                <th>Agama</th>
+                <th>Total</th>
+                <th>Rata-rata</th>
+                <th>Hadir</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="studentTableBody">
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+    const MAX_SISWA = 15;
+    let daftarSiswa = [];
+
+    const DATA_CONTOH_15_SISWA = [
+      { nama: "Muhammad Azzam Fadhil", mtk: 98, indo: 96, ingg: 97, dpk: 99, agama: 98, kehadiran: 100 },
+      { nama: "Siti Rahma Azzahra",   mtk: 96, indo: 95, ingg: 96, dpk: 95, agama: 96, kehadiran: 100 },
+      { nama: "Ahmad Rizky Pratama",   mtk: 95, indo: 95, ingg: 95, dpk: 95, agama: 95, kehadiran: 100 },
+      { nama: "Dewi Lestari Putri",    mtk: 98, indo: 98, ingg: 97, dpk: 98, agama: 97, kehadiran: 96 },
+      { nama: "Budi Santoso",          mtk: 92, indo: 90, ingg: 94, dpk: 95, agama: 91, kehadiran: 100 },
+      { nama: "Cantika Maulida",       mtk: 90, indo: 88, ingg: 90, dpk: 92, agama: 90, kehadiran: 100 },
+      { nama: "Dimas Anggara",         mtk: 85, indo: 87, ingg: 88, dpk: 89, agama: 90, kehadiran: 95 },
+      { nama: "Farhan Maulana",        mtk: 94, indo: 93, ingg: 92, dpk: 94, agama: 93, kehadiran: 98 },
+      { nama: "Gita Permatasari",      mtk: 91, indo: 92, ingg: 90, dpk: 93, agama: 92, kehadiran: 100 },
+      { nama: "Hafizh Al-Farisi",      mtk: 88, indo: 85, ingg: 89, dpk: 90, agama: 92, kehadiran: 92 },
+      { nama: "Indah Kusuma Wardani",  mtk: 93, indo: 94, ingg: 93, dpk: 95, agama: 94, kehadiran: 100 },
+      { nama: "Kevin Sanjaya",         mtk: 86, indo: 88, ingg: 87, dpk: 89, agama: 88, kehadiran: 94 },
+      { nama: "Lestari Widya",         mtk: 92, indo: 90, ingg: 91, dpk: 92, agama: 93, kehadiran: 96 },
+      { nama: "Naufal Hadi Saputra",   mtk: 89, indo: 91, ingg: 90, dpk: 91, agama: 90, kehadiran: 98 },
+      { nama: "Zahra Aulia Nisa",      mtk: 95, indo: 94, ingg: 96, dpk: 94, agama: 95, kehadiran: 97 }
+    ];
+
+    function hitungData(siswa) {
+      const total = siswa.mtk + siswa.indo + siswa.ingg + siswa.dpk + siswa.agama;
+      const rataRata = total / 5;
+      const lolos = (total >= 475 && siswa.kehadiran === 100);
+      return { ...siswa, totalNilai: total, rataRata: rataRata, lolos: lolos };
+    }
+
+    function cariJuara() {
+      const kandidat = daftarSiswa.filter(s => s.lolos);
+      if (kandidat.length === 0) return null;
+
+      return kandidat.reduce((prev, current) => {
+        return (current.totalNilai > prev.totalNilai) ? current : prev;
+      });
+    }
+
+    function renderJuaraBanner() {
+      const container = document.getElementById('juaraSection');
+      const juara = cariJuara();
+
+      if (!juara) {
+        container.innerHTML = `
+          <div class="no-juara-card">
+            <i data-lucide="info" style="width: 38px; height: 38px;"></i>
+            <h3 style="font-size: 1.15rem; font-weight: 700; color: #475569; margin-bottom: 4px;">Belum Ada Juara Kelas</h3>
+            <p style="font-size: 0.9rem;">
+              ${daftarSiswa.length === 0 
+                ? "Silakan masukkan data 15 siswa untuk menentukan siapa yang berhak menjadi Juara Kelas." 
+                : "Dari data yang masuk, belum ada siswa yang memenuhi kriteria: Total nilai minimal 475 dan Kehadiran 100%."}
+            </p>
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="juara-card">
+          <div class="juara-header">
+            <div class="juara-trophy">
+              <i data-lucide="trophy" style="width: 28px; height: 28px;"></i>
+            </div>
+            <div>
+              <span class="juara-title">🏆 JUARA 1 KELAS</span>
+              <h2 class="juara-name">${juara.nama}</h2>
+            </div>
+          </div>
+
+          <p style="color: #92400e; font-size: 0.92rem; font-weight: 500;">
+            Selamat atas pencapaian luar biasa! Siswa berhasil memenuhi semua kualifikasi juara kelas dengan total nilai $\ge$ 475 dan kehadiran sempurna 100%.
+          </p>
+
+          <div class="juara-stats">
+            <div class="stat-pill">
+              <span class="stat-label">Total Nilai (5 Mapel)</span>
+              <span class="stat-val" style="color: #b45309;">${juara.totalNilai} <small style="font-size: 0.75rem; color: #78350f;">/ 500</small></span>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-label">Rata-rata Nilai</span>
+              <span class="stat-val" style="color: #059669;">${juara.rataRata.toFixed(2)}</span>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-label">Persentase Kehadiran</span>
+              <span class="stat-val" style="color: var(--primary);">${juara.kehadiran}% (Penuh)</span>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-label">Rincian Nilai</span>
+              <span class="stat-val" style="font-size: 0.9rem; font-weight: 600;">
+                MTK: ${juara.mtk} | IND: ${juara.indo} | ING: ${juara.ingg} | DPK: ${juara.dpk} | AGAMA: ${juara.agama}
+              </span>
+            </div>
+          </div>
+        </div>
+      `;
+
+      lucide.createIcons();
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById('studentTableBody');
+      const juara = cariJuara();
+      const countEl = document.getElementById('totalStudentsCount');
+      const qualifyBadge = document.getElementById('qualifyBadge');
+
+      countEl.innerText = daftarSiswa.length;
+
+      const lolosCount = daftarSiswa.filter(s => s.lolos).length;
+      if (lolosCount > 0) {
+        qualifyBadge.style.display = 'inline-flex';
+        qualifyBadge.innerText = `${lolosCount} Siswa Memenuhi Syarat`;
+      } else {
+        qualifyBadge.style.display = 'none';
+      }
+
+      if (daftarSiswa.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="11" style="text-align: center; padding: 40px; color: var(--text-muted);">
+              Belum ada data siswa. Silakan input siswa secara manual atau klik tombol <b>"Isi Otomatis 15 Data Siswa"</b> di sebelah kiri.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = daftarSiswa.map((siswa, idx) => {
+        const isWinner = juara && (siswa.nama === juara.nama && siswa.totalNilai === juara.totalNilai);
+        
+        let statusBadge = '';
+        if (isWinner) {
+          statusBadge = `<span class="badge badge-champion"><i data-lucide="crown" style="width: 12px; height: 12px;"></i> JUARA 1</span>`;
+        } else if (siswa.lolos) {
+          statusBadge = `<span class="badge badge-pass"><i data-lucide="check" style="width: 12px; height: 12px;"></i> Lolos Syarat</span>`;
+        } else {
+          statusBadge = `<span class="badge badge-fail">Tidak Lolos</span>`;
+        }
+
+        return `
+          <tr class="${isWinner ? 'is-winner' : ''}">
+            <td style="text-align: center; font-weight: 700;">${idx + 1}</td>
+            <td style="font-weight: 600;">${siswa.nama} ${isWinner ? '⭐' : ''}</td>
+            <td>${siswa.mtk}</td>
+            <td>${siswa.indo}</td>
+            <td>${siswa.ingg}</td>
+            <td>${siswa.dpk}</td>
+            <td>${siswa.agama}</td>
+            <td style="font-weight: 700; color: ${siswa.totalNilai >= 475 ? '#059669' : '#0f172a'};">${siswa.totalNilai}</td>
+            <td><b>${siswa.rataRata.toFixed(1)}</b></td>
+            <td style="font-weight: 600; color: ${siswa.kehadiran === 100 ? '#059669' : '#dc2626'};">${siswa.kehadiran}%</td>
+            <td>${statusBadge}</td>
+          </tr>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    function updateProgress() {
+      const nextIndex = daftarSiswa.length + 1;
+      const progressPercent = Math.min((daftarSiswa.length / MAX_SISWA) * 100, 100);
+
+      document.getElementById('studentProgressBar').style.width = `${progressPercent}%`;
+
+      if (daftarSiswa.length >= MAX_SISWA) {
+        document.getElementById('currentStudentIndex').innerText = MAX_SISWA;
+        document.getElementById('btnSimpanText').innerText = `Kuota 15 Siswa Selesai`;
+        document.getElementById('btnSimpan').disabled = true;
+      } else {
+        document.getElementById('currentStudentIndex').innerText = nextIndex;
+        document.getElementById('btnSimpanText').innerText = `Simpan Siswa ke-${nextIndex}`;
+        document.getElementById('btnSimpan').disabled = false;
+      }
+    }
+
+    function handleFormSubmit(e) {
+      e.preventDefault();
+
+      if (daftarSiswa.length >= MAX_SISWA) {
+        alert("Batas maksimal 15 siswa sudah tercapai! Silakan reset jika ingin mengulang kembali.");
+        return;
+      }
+
+      const nama = document.getElementById('inputNama').value.trim();
+      const mtk = Number(document.getElementById('inputMTK').value);
+      const indo = Number(document.getElementById('inputINDO').value);
+      const ingg = Number(document.getElementById('inputINGG').value);
+      const dpk = Number(document.getElementById('inputDPK').value);
+      const agama = Number(document.getElementById('inputAgama').value);
+      const kehadiran = Number(document.getElementById('inputKehadiran').value);
+
+      const siswaBaru = hitungData({
+        nama, mtk, indo, ingg, dpk, agama, kehadiran
+      });
+
+      daftarSiswa.push(siswaBaru);
+
+      document.getElementById('studentForm').reset();
+      document.getElementById('inputNama').focus();
+
+      updateProgress();
+      renderJuaraBanner();
+      renderTable();
+    }
+
+    function muatDataContoh() {
+      daftarSiswa = DATA_CONTOH_15_SISWA.map(s => hitungData(s));
+      updateProgress();
+      renderJuaraBanner();
+      renderTable();
+      alert("Berhasil memuat 15 data siswa! Sistem langsung menentukan siapa yang menjadi Juara Kelas.");
+    }
+
+    function resetSemuaData() {
+      if (daftarSiswa.length === 0) return;
+      if (confirm("Apakah Anda yakin ingin mengosongkan semua data siswa?")) {
+        daftarSiswa = [];
+        document.getElementById('studentForm').reset();
+        updateProgress();
+        renderJuaraBanner();
+        renderTable();
+      }
+    }
+
+    function jalankanInputPrompt() {
+      if (confirm("Ingin memulai input interaktif via pop-up prompt untuk 15 siswa?")) {
+        daftarSiswa = [];
+        for (let i = 1; i <= MAX_SISWA; i++) {
+          let nama = prompt(`[Siswa ${i}/15] Masukkan Nama Siswa:`);
+          if (nama === null) break;
+          if (!nama.trim()) nama = `Siswa ${i}`;
+
+          let mtk = Number(prompt(`[${nama}] Masukkan Nilai MTK (0-100):`));
+          let indo = Number(prompt(`[${nama}] Masukkan Nilai INDO (0-100):`));
+          let ingg = Number(prompt(`[${nama}] Masukkan Nilai INGG (0-100):`));
+          let dpk = Number(prompt(`[${nama}] Masukkan Nilai DPK (0-100):`));
+          let agama = Number(prompt(`[${nama}] Masukkan Nilai Agama (0-100):`));
+          let kehadiran = Number(prompt(`[${nama}] Masukkan Persentase Kehadiran (0-100%):`));
+
+          daftarSiswa.push(hitungData({ nama, mtk, indo, ingg, dpk, agama, kehadiran }));
+        }
+
+        updateProgress();
+        renderJuaraBanner();
+        renderTable();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      updateProgress();
+      renderJuaraBanner();
+      renderTable();
+    });
+  </script>
+
+</body>
+</html>

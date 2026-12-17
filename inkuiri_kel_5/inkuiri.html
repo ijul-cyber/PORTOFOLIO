@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>INKUIRI Kelompok 5 — Hasil Belajar Siswa</title>
+
+  <style>
+    :root {
+      --navy: #14213d;
+      --navy-soft: #1d3557;
+      --accent: #419fd9;
+      --bg: #f4f6f9;
+      --panel: #ffffff;
+      --line: #e1e6ee;
+      --text: #2b3240;
+      --muted: #5d6779;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Verdana, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    header {
+      background: var(--navy);
+      color: #fff;
+      padding: 16px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 2px 10px rgba(20, 33, 61, 0.18);
+    }
+
+    .brand {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 20px;
+    }
+
+    nav a {
+      color: #dbe4f0;
+      text-decoration: none;
+      font-size: 0.88rem;
+      letter-spacing: 0.4px;
+      padding: 4px 0;
+      border-bottom: 2px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    nav a:hover {
+      color: #fff;
+      border-bottom-color: var(--accent);
+    }
+
+    .hero {
+      background: var(--navy-soft);
+      color: #fff;
+      text-align: center;
+      padding: 76px 20px 84px;
+      border-bottom: 4px solid var(--accent);
+    }
+
+    .hero h1 {
+      font-size: 2.15rem;
+      font-weight: 600;
+      line-height: 1.3;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      color: #c9d6e8;
+      font-size: 1.02rem;
+      letter-spacing: 1px;
+    }
+
+    main {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 30px 20px 64px;
+    }
+
+    section.panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 38px 34px;
+      margin-bottom: 24px;
+      scroll-margin-top: 84px;
+    }
+
+    .panel h2 {
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 22px;
+      padding-bottom: 12px;
+      position: relative;
+    }
+
+    .panel h2::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 46px;
+      height: 3px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+
+    .panel h3 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--navy-soft);
+      margin: 26px 0 10px;
+    }
+
+    .panel p {
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+
+    .panel p:last-child {
+      margin-bottom: 0;
+    }
+
+    .panel ul {
+      list-style: none;
+      margin-top: 16px;
+    }
+
+    .panel ul li {
+      position: relative;
+      padding-left: 22px;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+
+    .panel ul li::before {
+      content: "";
+      position: absolute;
+      left: 3px;
+      top: 0.65em;
+      width: 7px;
+      height: 7px;
+      background: var(--accent);
+      border-radius: 50%;
+    }
+
+    .panel ul li strong {
+      color: var(--navy);
+    }
+
+    .figure {
+      max-width: 660px;
+      margin: 24px auto;
+      padding: 8px;
+      background: #fafbfd;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+    }
+
+    .figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 4px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 20px 0 8px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      width: 100%;
+      min-width: 620px;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    thead th {
+      background: var(--navy);
+      color: #fff;
+      font-weight: 600;
+      padding: 11px 12px;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    thead th:first-child {
+      text-align: left;
+      border-top-left-radius: 6px;
+    }
+
+    thead th:last-child {
+      border-top-right-radius: 6px;
+    }
+
+    tbody th,
+    tbody td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    tbody th {
+      text-align: left;
+      font-weight: 600;
+      color: var(--navy);
+      background: #fafbfd;
+    }
+
+    tbody tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    tbody tr:hover td,
+    tbody tr:hover th {
+      background: #eef3fa;
+    }
+
+    .table-note {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .members-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .member-card {
+      background: #fafbfd;
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--accent);
+      border-radius: 8px;
+      padding: 20px 18px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .member-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(20, 33, 61, 0.08);
+    }
+
+    .member-head {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .member-photo {
+      width: 104px;
+      height: 104px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--accent);
+      background: #e9eef5;
+      margin-bottom: 6px;
+      box-shadow: 0 4px 10px rgba(20, 33, 61, 0.12);
+    }
+
+    .member-role {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--muted);
+    }
+
+    .member-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--navy);
+      line-height: 1.3;
+    }
+
+    .member-details {
+      display: grid;
+      gap: 8px;
+    }
+
+    .member-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding-bottom: 7px;
+      border-bottom: 1px dashed var(--line);
+      font-size: 0.9rem;
+    }
+
+    .member-row:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .member-row dt {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .member-row dd {
+      color: var(--navy);
+      font-weight: 600;
+      text-align: right;
+    }
+
+    footer {
+      background: var(--navy);
+      color: #b9c6da;
+      text-align: center;
+      padding: 22px 20px;
+      font-size: 0.88rem;
+      letter-spacing: 0.6px;
+    }
+
+    @media (max-width: 860px) {
+      .members-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      header {
+        position: static;
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+        padding: 16px 18px;
+      }
+
+      nav {
+        justify-content: center;
+        gap: 4px 16px;
+      }
+
+      .hero {
+        padding: 54px 18px 60px;
+      }
+
+      .hero h1 {
+        font-size: 1.5rem;
+      }
+
+      .hero p {
+        font-size: 0.92rem;
+      }
+
+      main {
+        padding: 22px 14px 48px;
+      }
+
+      section.panel {
+        padding: 26px 20px;
+        border-radius: 6px;
+      }
+
+      .panel h2 {
+        font-size: 1.2rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h2 class="brand">INKUIRI</h2>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#Anggota">Anggota</a>
+      <a href="#data">MTK</a>
+      <a href="#page1">Sejarah</a>
+      <a href="#page2">PKN</a>
+      <a href="#page3">KKA</a>
+    </nav>
+  </header>
+
+  <section id="home" class="hero">
+    <h1>Web Inkuiri Hasil Belajar Siswa</h1>
+    <p>Kelompok 5</p>
+  </section>
+
+  <main>
+
+    <section id="Anggota" class="panel">
+      <h2>Anggota Kelompok</h2>
+      <p>Daftar anggota Kelompok 5 yang menyusun web inkuiri hasil belajar siswa.</p>
+
+      <div class="members-grid">
+        <article class="member-card">
+          <div class="member-head">
+            <img
+              class="member-photo"
+              src="img/Screenshot 2026-12-17 035053.png"
+              alt="Foto Anggota 1"
+              loading="lazy"
+              onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22%3E%3Crect width=%22120%22 height=%22120%22 fill=%22%23e9eef5%22/%3E%3Ccircle cx=%2260%22 cy=%2245%22 r=%2222%22 fill=%22%231d3557%22/%3E%3Cpath d=%22M20 112c0-22 18-36 40-36s40 14 40 36%22 fill=%22%231d3557%22/%3E%3C/svg%3E';"
+            >
+            <div class="member-role">Anggota</div>
+            <div class="member-title">Muhammad Dzulfadhli</div>
+          </div>
+          <dl class="member-details">
+            <div class="member-row">
+              <dt>NIS</dt>
+              <dd>12611801</dd>
+            </div>
+            <div class="member-row">
+              <dt>Rayon</dt>
+              <dd>Wikrama 5</dd>
+            </div>
+            <div class="member-row">
+              <dt>Rombel</dt>
+              <dd>PPLG X-3</dd>
+            </div>
+          </dl>
+        </article>
+
+        <article class="member-card">
+          <div class="member-head">
+            <img
+              class="member-photo"
+              src="img/Screenshot 2026-12-17 034841.png"
+              alt="Foto Anggota 2"
+              loading="lazy"
+              onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22%3E%3Crect width=%22120%22 height=%22120%22 fill=%22%23e9eef5%22/%3E%3Ccircle cx=%2260%22 cy=%2245%22 r=%2222%22 fill=%22%231d3557%22/%3E%3Cpath d=%22M20 112c0-22 18-36 40-36s40 14 40 36%22 fill=%22%231d3557%22/%3E%3C/svg%3E';"
+            >
+            <div class="member-role">Ketua</div>
+            <div class="member-title">Muhammad Azka Nazhir R</div>
+          </div>
+          <dl class="member-details">
+            <div class="member-row">
+              <dt>NIS</dt>
+              <dd>12611796</dd>
+            </div>
+            <div class="member-row">
+              <dt>Rayon</dt>
+              <dd>Cicurug 5</dd>
+            </div>
+            <div class="member-row">
+              <dt>Rombel</dt>
+              <dd>PPLG X-3</dd>
+            </div>
+          </dl>
+        </article>
+
+        <article class="member-card">
+          <div class="member-head">
+            <img
+              class="member-photo"
+              src="img/fotor_2026-12-17_23-54-26.jpg"
+              alt="Foto Anggota 3"
+              loading="lazy"
+              onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22%3E%3Crect width=%22120%22 height=%22120%22 fill=%22%23e9eef5%22/%3E%3Ccircle cx=%2260%22 cy=%2245%22 r=%2222%22 fill=%22%231d3557%22/%3E%3Cpath d=%22M20 112c0-22 18-36 40-36s40 14 40 36%22 fill=%22%231d3557%22/%3E%3C/svg%3E';"
+            >
+            <div class="member-role">Anggota</div>
+            <div class="member-title">Muhammad Fariz Haidar K</div>
+          </div>
+          <dl class="member-details">
+            <div class="member-row">
+              <dt>NIS</dt>
+              <dd>12611808</dd>
+            </div>
+            <div class="member-row">
+              <dt>Rayon</dt>
+              <dd>Cisarua 5</dd>
+            </div>
+            <div class="member-row">
+              <dt>Rombel</dt>
+              <dd>PPLG X-3</dd>
+            </div>
+          </dl>
+        </article>
+      </div>
+    </section>
+
+    <section id="data" class="panel">
+      <h2>Data Sampah SMK Wikrama</h2>
+      <p>Berikut adalah data sampah yang dikumpulkan oleh siswa SMK Wikrama.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Data</th>
+              <th>Plastik</th>
+              <th>Organik</th>
+              <th>Daun</th>
+              <th>Kertas</th>
+              <th>Residu</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Total</th>
+              <td>34,2 kg</td>
+              <td>226,34 kg</td>
+              <td>58,9 kg</td>
+              <td>53,1 kg</td>
+              <td>282,1 kg</td>
+            </tr>
+            <tr>
+              <th scope="row">Persentase</th>
+              <td>5,35%</td>
+              <td>35,43%</td>
+              <td>9,22%</td>
+              <td>8,31%</td>
+              <td>44,16%</td>
+            </tr>
+            <tr>
+              <th scope="row">Rata-rata</th>
+              <td>1,18 kg</td>
+              <td>7,80 kg</td>
+              <td>2,03 kg</td>
+              <td>1,83 kg</td>
+              <td>9,73 kg</td>
+            </tr>
+            <tr>
+              <th scope="row">Median</th>
+              <td>0,95 kg</td>
+              <td>7,05 kg</td>
+              <td>0,00 kg</td>
+              <td>1,30 kg</td>
+              <td>8,95 kg</td>
+            </tr>
+            <tr>
+              <th scope="row">Modus</th>
+              <td>0,60 kg</td>
+              <td>4,50 kg</td>
+              <td>0,00 kg</td>
+              <td>1,30 kg</td>
+              <td>7,00 kg</td>
+            </tr>
+            <tr>
+              <th scope="row">Minimum</th>
+              <td>0,30 kg</td>
+              <td>0,64 kg</td>
+              <td>0,00 kg</td>
+              <td>0,30 kg</td>
+              <td>4,20 kg</td>
+            </tr>
+            <tr>
+              <th scope="row">Maksimum</th>
+              <td>5,00 kg</td>
+              <td>19,80 kg</td>
+              <td>11,80 kg</td>
+              <td>8,50 kg</td>
+              <td>8,50 kg</td>
+            </tr>
+            <tr>
+              <th scope="row">Jangkauan</th>
+              <td>4,70 kg</td>
+              <td>19,16 kg</td>
+              <td>11,80 kg</td>
+              <td>8,20 kg</td>
+              <td>17,50 kg</td>
+            </tr>
+            <tr>
+              <th scope="row">IQR</th>
+              <td>0,90 kg</td>
+              <td>3,60 kg</td>
+              <td>5,00 kg</td>
+              <td>1,00 kg</td>
+              <td>5,00 kg</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Data per Minggu</h3>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Minggu ke-</th>
+              <th>3</th>
+              <th>4</th>
+              <th>5</th>
+              <th>6</th>
+              <th>7</th>
+              <th>8</th>
+              <th>9</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Total per Minggu</th>
+              <td>82,1 kg</td>
+              <td>67,0 kg</td>
+              <td>75,14 kg</td>
+              <td>75,5 kg</td>
+              <td>91,8 kg</td>
+              <td>67,2 kg</td>
+              <td>80,1 kg</td>
+            </tr>
+            <tr>
+              <th scope="row">Rata-rata per Minggu</th>
+              <td>27,37 kg</td>
+              <td>22,33 kg</td>
+              <td>15,03 kg</td>
+              <td>25,17 kg</td>
+              <td>18,36 kg</td>
+              <td>13,44 kg</td>
+              <td>16,02 kg</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Geser tabel ke samping pada layar kecil untuk melihat seluruh kolom.</p>
+    </section>
+
+    <section id="page1" class="panel">
+      <h2>Kjokkenmoddinger</h2>
+
+      <div class="figure">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTl-a74Q_ZH_GZ0P_V7zaiPwKz5F7lgaH18qrA73q1Ilg&s=10"
+             alt="Gambar Kjokkenmoddinger" loading="lazy">
+      </div>
+
+      <p>
+        Kjokkenmoddinger (sering disebut shell midden) adalah istilah arkeologi untuk tumpukan
+        sampah dapur berupa cangkang siput dan kerang yang menggunung akibat sisa konsumsi manusia
+        purba pada zaman Mesolitikum (Batu Madya). Kata ini berasal dari bahasa Denmark:
+        <em>kjokken</em> (dapur) dan <em>modding</em> (sampah).
+      </p>
+
+      <h3>Ciri-Ciri dan Informasi Penting</h3>
+
+      <ul>
+        <li>
+          <strong>Asal-usul &amp; Zaman:</strong> Terbentuk pada zaman Mesolitikum, ketika kelompok
+          manusia purba (Homo sapiens) mulai hidup menetap atau setengah menetap di sekitar daerah
+          pantai dan gua.
+        </li>
+        <li>
+          <strong>Bentuk &amp; Ukuran:</strong> Berupa gundukan atau bukit cangkang kerang dan siput
+          yang menumpuk selama ribuan tahun dari generasi ke generasi, dengan ketinggian yang bisa
+          mencapai sekitar 7 meter.
+        </li>
+        <li>
+          <strong>Lokasi Penemuan di Indonesia:</strong> Banyak ditemukan di sepanjang pantai timur
+          Pulau Sumatra (rentang dari Langsa di Aceh hingga Medan), serta di wilayah lain seperti
+          Kepulauan Riau.
+        </li>
+        <li>
+          <strong>Temuan Arkeologis Terkait:</strong> Di dalam atau sekitar tumpukan kjokkenmoddinger,
+          sering ditemukan pula alat-alat peninggalan seperti: Pebble, Hache courte, Batu pipisan,
+          &amp; Batu pipisan.
+        </li>
+      </ul>
+    </section>
+
+    <section id="page2" class="panel">
+      <h2>Jurnal Pengelolaan Sampah</h2>
+
+      <div class="figure">
+        <img src="img/pkn.jpeg" alt="Jurnal pengelolaan sampah" loading="lazy">
+      </div>
+
+      <p>
+        Bertujuan untuk menanamkan kebiasaan baik (habit) kepada siswa dalam memilah sampah, menjaga
+        kebersihan lingkungan sekolah, serta menumbuhkan rasa tanggung jawab terhadap kelestarian alam
+        sejak dini.
+      </p>
+    </section>
+
+    <section id="page3" class="panel">
+      <h2>Peduli Lingkunga</h2>
+
+      <div class="figure">
+        <img src="img/flowchart kelompok 5.png" alt="Flowchart Kelompok 5" loading="lazy">
+      </div>
+
+      <p>
+        Lingkungan hidup adalah segala sesuatu di sekitar kita yang saling berinteraksi. Menjaganya
+        bukan sekadar kewajiban, tapi kebutuhan untuk mencegah pencemaran dan menjaga kesehatan kita
+        bersama. Mari mulai dari langkah kecil: pilah sampahmu, kelola dengan bijak. Karena bumi yang
+        lestari menjamin masa depan yang pasti.
+      </p>
+
+      <div class="figure">
+        <img src="img/Poster_Kelompok.png" alt="Poster Kelompok 5" loading="lazy">
+      </div>
+
+      <p>
+        Aku Ada Lingkunganku, Bahagia! Yuk, luangkan waktu untuk kotor-kotoran sedikit dan rasakan
+        serunya menanam tanaman bareng teman-teman.
+        #SekolahWikramaBogor #MariMenanam #HijaukanBumi
+      </p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>INKUIRI Kelompok 5</p>
+  </footer>
+
+</body>
+</html>
